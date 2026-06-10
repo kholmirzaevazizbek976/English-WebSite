@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinguaX — English Learning App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo">Lingua<span>X</span></div>
+    <div class="nav-links">
+        <button class="nav-link active" onclick="scrollToSection('words')">Words</button>
+        <button class="nav-link" onclick="scrollToSection('grammar')">Grammar</button>
+        <button class="nav-link" onclick="scrollToSection('phrases')">Phrases</button>
+        <button class="nav-link" onclick="scrollToSection('quiz')">Quiz</button>
+    </div>
+</nav>
+
+<main>
+    <!-- HERO -->
+    <div class="hero">
+        <div class="hero-tag">English Learning System</div>
+        <h1>Master English,<br><span class="accent">word by word.</span></h1>
+        <p>100 golden words · Grammar engine · 120 phrases · Interactive quiz. All in one place.</p>
+    </div>
+
+    <!-- GAMIFICATION -->
+    <div class="gamification">
+        <div class="gam-card">
+            <div class="gam-label">Daily Streak</div>
+            <div class="streak-display">
+                <div class="streak-fire">🔥</div>
+                <div>
+                    <div class="streak-count" id="streakCount">1</div>
+                    <div class="streak-label">days in a row</div>
+                </div>
+            </div>
+        </div>
+        <div class="gam-card">
+            <div class="gam-label">Today's Progress</div>
+            <div class="progress-info">
+                <div class="progress-title">Words Learned</div>
+                <div class="progress-count"><span id="learnedCount">0</span> / 10</div>
+            </div>
+            <div class="progress-bar-track">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <div class="progress-chips" id="progressChips"></div>
+        </div>
+    </div>
+
+    <!-- SECTION 1: WORD BANK -->
+    <section class="section" id="words">
+        <div class="section-header">
+            <span class="section-num">01</span>
+            <h2 class="section-title">100 Golden Words</h2>
+        </div>
+        <div class="search-filter-row">
+            <div class="search-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="wordSearch" placeholder="Search words..." oninput="filterWords()">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-btn active" onclick="setWordFilter('all',this)">All</button>
+                <button class="filter-btn" onclick="setWordFilter('verb',this)">Verbs</button>
+                <button class="filter-btn" onclick="setWordFilter('noun',this)">Nouns</button>
+                <button class="filter-btn" onclick="setWordFilter('adj',this)">Adjectives</button>
+                <button class="filter-btn" onclick="setWordFilter('con',this)">Connectors</button>
+            </div>
+        </div>
+        <div class="word-grid" id="wordGrid"></div>
+    </section>
+
+    <!-- SECTION 2: TO BE -->
+    <section class="section" id="grammar">
+        <div class="section-header">
+            <span class="section-num">02</span>
+            <h2 class="section-title">To Be & Subject Pronouns</h2>
+        </div>
+        <div class="tobe-toggles">
+            <button class="tobe-btn active" data-mode="pos" onclick="setToBeMode('pos',this)">✅ Positive (+)</button>
+            <button class="tobe-btn" data-mode="neg" onclick="setToBeMode('neg',this)">❌ Negative (−)</button>
+            <button class="tobe-btn" data-mode="que" onclick="setToBeMode('que',this)">❓ Question (?)</button>
+        </div>
+        <div class="tobe-grid" id="tobeGrid"></div>
+    </section>
+
+    <!-- SECTION 3: PHRASES -->
+    <section class="section" id="phrases">
+        <div class="section-header">
+            <span class="section-num">03</span>
+            <h2 class="section-title">120 Conversation Phrases</h2>
+        </div>
+        <div class="phrase-tabs" id="phraseTabs"></div>
+        <div class="phrases-list" id="phrasesList"></div>
+    </section>
+
+    <!-- SECTION 4: QUIZ -->
+    <section class="section" id="quiz">
+        <div class="section-header">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Quiz Engine</h2>
+        </div>
+        <div class="quiz-wrap" id="quizWrap">
+            <div class="quiz-start" id="quizStart">
+                <h3>Test Your Knowledge</h3>
+                <p>10 random questions from words &amp; phrases. Select the correct Uzbek translation for each.</p>
+                <button class="btn-primary" onclick="startQuiz()">Start Quiz →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="js/script.js"></script>
+</body>
+</html>
